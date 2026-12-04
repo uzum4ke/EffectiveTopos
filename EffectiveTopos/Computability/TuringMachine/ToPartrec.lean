@@ -7,7 +7,7 @@ public import EffectiveTopos.Computability.Kleene.Numbering
 # Finite-table Turing computations are partial recursive
 
 This is the forward, machine-to-reference direction of the computation-model
-comparison. The proof covers milestone 1's actual binary input and first-blank
+comparison. The proof preserves the machine model's binary input and first-blank
 output conventions, and uses an equality of partial evaluations rather than a
 one-sided implication about terminating runs.
 

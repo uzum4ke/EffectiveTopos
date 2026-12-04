@@ -3,3 +3,11 @@ module
 public import EffectiveTopos.Basic
 public import EffectiveTopos.Computability.Examples
 public import EffectiveTopos.Computability.TuringMachine.Compiler.Examples
+public import EffectiveTopos.Assemblies.Examples
+public import EffectiveTopos.ExactCompletion.Examples
+public import EffectiveTopos.Topos.Examples
+public import EffectiveTopos.Topos.NumericalExamples
+public import EffectiveTopos.Topos.ComparisonExamples
+public import EffectiveTopos.Topos.LogicExamples
+public import EffectiveTopos.Topos.PrinciplesExamples
+public import EffectiveTopos.Topos.GlobalGeometryExamples

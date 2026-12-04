@@ -119,4 +119,31 @@ theorem app_abstract [DecidableEq V] (x : V) (env : V → A) (t : Term A V) (a :
     · simp [abstract, evaluate, h]
   | app f t ihf iht => simp [abstract, evaluate, p.app_sApply, ihf, iht]
 
+/-- The total first application of S. -/
+def sFirst (a : A) : A := (p.app p.s a).get (p.s_total₁ a)
+
+theorem sFirst_spec (a : A) : p.app p.s a = Part.some (p.sFirst a) :=
+  (Part.some_get (p.s_total₁ a)).symm
+
+@[simp]
+theorem app_sFirst (a b : A) : p.app (p.sFirst a) b = Part.some (p.sApply a b) := by
+  have h := p.sApply_spec a b
+  rwa [p.sFirst_spec, Part.bind_some] at h
+
+/-- Apply two programs to the same input and pair their results. -/
+def fanout (a b : A) : A :=
+  let x : Term A Unit := .var ()
+  let ka : Term A Unit := .app (.atom p.k) (.app (.atom a) x)
+  let kb : Term A Unit := .app (.atom p.k) (.app (.atom b) x)
+  p.abstract () (fun _ => p.k)
+    (.app (.app (.atom p.s) (.app (.app (.atom p.s) (.atom p.identity)) ka)) kb)
+
+theorem app_fanout (a b c : A) :
+    p.app (p.fanout a b) c =
+      (p.app a c).bind (fun x => (p.app b c).map (p.pair x)) := by
+  rw [fanout, p.app_abstract]
+  simp [evaluate, p.sFirst_spec, p.kApply_spec, Part.bind_assoc]
+  simp only [← Part.bind_some_eq_map]
+  rfl
+
 end EffectiveTopos.Computability.PartialCombinatoryAlgebra

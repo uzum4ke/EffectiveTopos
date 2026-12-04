@@ -7,11 +7,11 @@ public import EffectiveTopos.Computability.Kleene.Algebra
 /-!
 # Native constructions from a computable comparison
 
-The explicit forward comparison is proved in `ReferenceCode.lean`. This file
-isolates the reverse comparison, and proves that it
-suffices for a native universal machine, native s-m-n, and the full native K1
-PCA laws. The compiler in `Compiler/Complete.lean` discharges this hypothesis;
-this module keeps the comparison-to-algebra argument independent of the compiler.
+The explicit forward comparison is proved in `ReferenceCode.lean`. This module
+derives a native universal machine, native s-m-n and the full native K1 PCA laws
+from a computable reverse translation. The parameterized results separate the
+algebraic argument from the implementation of that translation in
+`Compiler/Complete.lean`.
 -/
 
 @[expose] public section
@@ -22,7 +22,7 @@ namespace EffectiveTopos.Computability.TuringMachine
 def ReverseCompilerExists : Prop := ∃ translate : ℕ → ℕ,
   Computable translate ∧ ∀ e n, universal (translate e) n = Kleene.app e n
 
-/-- The reverse comparison would make every partial-recursive function native. -/
+/-- A computable reverse translation represents every partial-recursive function natively. -/
 theorem exists_native_index_of_reverse (h : ReverseCompilerExists)
     {f : ℕ →. ℕ} (hf : Nat.Partrec f) : ∃ e, universal e = f := by
   obtain ⟨translate, _, ht⟩ := h

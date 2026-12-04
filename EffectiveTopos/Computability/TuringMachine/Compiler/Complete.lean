@@ -9,8 +9,8 @@ public import EffectiveTopos.Computability.TuringMachine.Bridge
 A fixed verified register interpreter is compiled into the native finite-table
 Post–Turing model. A primitive-recursive straight-line loader inserts its
 reference index while preserving binary input. The resulting total computable
-translation preserves complete partial values, and discharges the remaining
-hypothesis in the native universality, s-m-n, and PCA constructions.
+translation preserves complete partial values and establishes native
+universality, s-m-n and the PCA laws.
 -/
 
 @[expose] public section

@@ -11,9 +11,8 @@ public import Mathlib.Computability.Partrec
 codes have no output. The interpreter is related both to the original machine
 semantics and to execution with natural-number configuration codes.
 
-These interpreter correctness results do not, by themselves, supply a finite
-transition table that implements the interpreter. That representability theorem
-is a separate obligation in the machine-to-recursion-theory bridge.
+`Compiler/Complete.lean` supplies a finite transition table implementing the
+universal interpreter, together with native universality and specialization.
 -/
 
 @[expose] public section

@@ -1,6 +1,10 @@
 name = "EffectiveTopos"
 version = "0.1.0"
-keywords = ["math"]
+description = "A Lean formalization of the effective topos from explicit computation to internal logic."
+keywords = ["math", "lean", "realizability", "topos", "computability"]
+homepage = "https://github.com/uzum4ke/EffectiveTopos"
+license = "MIT"
+licenseFiles = ["LICENSE", "EffectiveTopos/Vendor/Register/LICENSE"]
 defaultTargets = ["EffectiveTopos"]
 
 [leanOptions]

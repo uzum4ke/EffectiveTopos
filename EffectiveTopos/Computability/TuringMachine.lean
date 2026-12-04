@@ -8,8 +8,8 @@ import Mathlib.Tactic.DeriveFintype
 /-!
 # Finite-table Post-Turing machines
 
-Milestone 1 of the construction of the effective topos starts with deterministic,
-single-tape machines. The alphabet is fixed to blank, zero and one; a program is
+The computation model uses deterministic single-tape machines. The alphabet is
+fixed to blank, zero and one; a program is
 a finite vector of transition rows, with states `Fin (extraStates + 1)` and
 initial state zero. Each transition either halts or changes state while writing
 one symbol or moving the head by one cell.

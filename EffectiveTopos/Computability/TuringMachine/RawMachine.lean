@@ -143,7 +143,7 @@ theorem rawEval_partrec (p : Program) : Partrec (StateTransition.eval (rawStep p
         cases rawStep p c <;> rfl
   exact Partrec.fix hnext.to_comp
 
-/-- The raw initial configuration uses exactly milestone 1's binary input convention. -/
+/-- The raw initial configuration preserves the machine model's binary input convention. -/
 def rawInit (p : Program) (n : ℕ) : RawConfig p :=
   (0, (encodeNat n).headI, [], (encodeNat n).tail)
 
