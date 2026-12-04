@@ -51,6 +51,12 @@ checks transitive dependencies of the principal constructions, allowing only
 `propext`, `Classical.choice` and `Quot.sound`. It rejects proof admissions and
 additional axioms. Both checks run in [CI](.github/workflows/lean_action_ci.yml).
 
+On pushes, CI also generates the Lean API reference and attaches it to the
+workflow run as the `github-pages` artifact. No website is required for this
+check. To publish the reference, select **GitHub Actions** under **Settings →
+Pages → Build and deployment → Source**. The next push to the default branch
+publishes the API index at the root of the Pages site.
+
 ## Using the library
 
 Import `EffectiveTopos.Topos` for the topos, its internal logic and global geometry:
